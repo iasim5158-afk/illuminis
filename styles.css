@@ -9,3 +9,14 @@ img {
   max-width: 100%;
   height: auto;
 }
+/* موبائل پر کارڈ کے عنوان چھوٹے کریں تاکہ الفاظ نہ ٹوٹیں */
+@media (max-width: 600px) {
+  h1, h2, h3 {
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+}
