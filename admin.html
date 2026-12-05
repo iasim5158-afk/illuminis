@@ -10,9 +10,25 @@
 <main style="padding:24px;max-width:600px;margin:auto">
 <h1>Admin Login</h1>
 <form id="loginForm">
-<input id="password" type="password" placeholder="Admin password" required style="padding:12px;width:100%;margin-bottom:12px">
+<input id="password" name="password" type="password" placeholder="Admin password" required style="padding:12px;width:100%;margin-bottom:12px">
 <button type="submit" style="padding:12px 20px;background:#183f62;color:white;border:0">Sign in</button>
 </form>
+<p id="msg" style="color:#b00020"></p>
 </main>
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  const res = await fetch("/api/login", { method: "POST", body: data });
+  const msg = document.getElementById("msg");
+  if (res.ok) {
+    msg.style.color = "#1a7f37";
+    msg.textContent = "Login successful.";
+  } else {
+    msg.style.color = "#b00020";
+    msg.textContent = "Wrong password.";
+  }
+});
+</script>
 </body>
 </html>
