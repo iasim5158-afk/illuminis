@@ -42,6 +42,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
   const msg = document.getElementById("msg");
   if (res.ok) {
     adminPassword = password;
+    localStorage.setItem("illuminisAdmin", "1");
     msg.style.color = "#1a7f37";
     msg.textContent = "Login successful.";
     document.getElementById("articleSection").hidden = false;
@@ -75,4 +76,4 @@ document.getElementById("articleForm").addEventListener("submit", async (e) => {
 });
 </script>
 </body>
-  </html>
+</html>
