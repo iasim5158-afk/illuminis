@@ -8,27 +8,71 @@
 </head>
 <body>
 <main style="padding:24px;max-width:600px;margin:auto">
-<h1>Admin Login</h1>
+<h1>Admin</h1>
+
+<section id="loginSection">
+<h2>Login</h2>
 <form id="loginForm">
 <input id="password" name="password" type="password" placeholder="Admin password" required style="padding:12px;width:100%;margin-bottom:12px">
 <button type="submit" style="padding:12px 20px;background:#183f62;color:white;border:0">Sign in</button>
 </form>
 <p id="msg" style="color:#b00020"></p>
+</section>
+
+<section id="articleSection" hidden>
+<h2>Add article</h2>
+<form id="articleForm">
+<input name="title" placeholder="Title" required style="padding:12px;width:100%;margin-bottom:12px">
+<input name="category" placeholder="Category (e.g. Science)" style="padding:12px;width:100%;margin-bottom:12px">
+<input name="summary" placeholder="Short summary" style="padding:12px;width:100%;margin-bottom:12px">
+<textarea name="body" placeholder="Article text" required rows="12" style="padding:12px;width:100%;margin-bottom:12px"></textarea>
+<button type="submit" style="padding:12px 20px;background:#183f62;color:white;border:0">Publish</button>
+</form>
+<p id="articleMsg" style="color:#1a7f37"></p>
+</section>
 </main>
 <script>
+let adminPassword = "";
+
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const data = new FormData(e.target);
+  const password = data.get("password");
   const res = await fetch("/api/login", { method: "POST", body: data });
   const msg = document.getElementById("msg");
   if (res.ok) {
+    adminPassword = password;
     msg.style.color = "#1a7f37";
     msg.textContent = "Login successful.";
+    document.getElementById("articleSection").hidden = false;
   } else {
     msg.style.color = "#b00020";
     msg.textContent = "Wrong password.";
   }
 });
+
+document.getElementById("articleForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = Object.fromEntries(new FormData(e.target).entries());
+  const out = document.getElementById("articleMsg");
+  const res = await fetch("/api/articles", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${adminPassword}`
+    },
+    body: JSON.stringify(form)
+  });
+  if (res.ok) {
+    const result = await res.json();
+    out.style.color = "#1a7f37";
+    out.textContent = "Published: " + result.slug;
+    e.target.reset();
+  } else {
+    out.style.color = "#b00020";
+    out.textContent = "Could not publish. Check the form and try again.";
+  }
+});
 </script>
 </body>
-</html>
+  </html>
